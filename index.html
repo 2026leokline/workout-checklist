@@ -1,12 +1,13 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>健身課表確認表</title>
 <style>body{font-family:system-ui,sans-serif;background:#eef2e8;margin:0;padding:16px;color:#222}h1{font-size:26px}.tabs button,.timer button{font-size:18px;padding:12px 18px;border-radius:12px;border:0;margin:4px;background:#fff}.tabs .on{background:#7db35a;color:#fff}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}.set{width:64px;height:64px;font-size:20px;border-radius:14px;border:2px solid #bbb;background:#f4f4f4;margin:4px}.set.done{background:#7db35a;color:#fff;border-color:#7db35a}input{font-size:18px;padding:12px;width:130px;border-radius:10px;border:1px dashed #999}.vid{display:inline-block;background:#d00;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;float:right}.big{width:100%;font-size:20px;padding:16px;border:0;border-radius:14px;background:#7db35a;color:#fff;margin:8px 0}.reset{background:#fff;color:#c60;border:2px solid #c60}.note{color:#555}</style></head>
-<body><h1>健身課表確認表</h1><p class="note">疼痛就停、每組留1–2下、兩天間隔至少2天、暖身5–10分。影片為 YouTube 搜尋連結（點開選教學影片）。</p>
+<body><h1>健身課表確認表</h1><p class="note">疼痛就停、每組留1–2下、兩天間隔至少2天、暖身5–10分。影片為 Gemini 比較評價後各動作選定的一支 YouTube 教學（2026-12-23）。</p>
 <div class="tabs"><button id="t1" onclick="day(1)">第1天</button><button id="t2" onclick="day(2)">第2天</button></div>
 <p id="prog"></p><div id="list"></div>
 <div class="timer"><b>休息計時：</b><button onclick="timer(60)">60秒</button><button onclick="timer(90)">90秒</button><button onclick="timer(120)">120秒</button> <span id="clock"></span></div>
 <button class="big" onclick="finish()">完成並存入歷史</button><button class="big reset" onclick="reset()">重置勾選</button>
 <h2>完成歷史</h2><ul id="hist"></ul>
 <script>
+const VID={"槓鈴深蹲":"https://www.youtube.com/watch?v=NsFhzcm74IQ","引體向上":"https://www.youtube.com/shorts/i1kMY0K2YIU","啞鈴單臂划船":"https://www.youtube.com/watch?v=ldlb73ffGag","啞鈴保加利亞分腿蹲":"https://www.youtube.com/watch?v=-TAXvBnVh_4","懸垂舉腿":"https://www.youtube.com/watch?v=G0hPt2eYXIM","死蟲":"https://www.youtube.com/shorts/L9hFDOdHF10","啞鈴地板臥推":"https://www.youtube.com/watch?v=EigS7N9P_Ok","站姿槓鈴肩推":"https://www.youtube.com/watch?v=KLZ5JD7MVPU","俯臥撐":"https://www.youtube.com/watch?v=jZg6AkBa6E8","羅馬尼亞硬舉":"https://www.youtube.com/shorts/AlAH4orsbZg","壺鈴擺盪":"https://www.youtube.com/watch?v=V3QL__tH0Sg","平板支撐":"https://www.youtube.com/watch?v=S1VXVCzFxIU","側平板":"https://www.youtube.com/watch?v=S1VXVCzFxIU"};
 const D={1:[["槓鈴深蹲","4組×6-8",4],["引體向上","4組×力竭前1-2下",4],["啞鈴單臂划船","3組×10/邊",3],["啞鈴保加利亞分腿蹲","3組×8/邊",3],["懸垂舉腿","3組×10-15",3],["死蟲","2組×10/邊",2]],
 2:[["啞鈴地板臥推","4組×6-8",4],["站姿槓鈴肩推","3組×6-8",3],["俯臥撐","3組×力竭前2下",3],["羅馬尼亞硬舉","3組×8-10",3],["壺鈴擺盪","3組×15",3],["平板支撐","3組×45-60秒",3],["側平板","2組×30秒/邊",2]]};
 let cur=+localStorage.getItem('wc_day')||1,state=JSON.parse(localStorage.getItem('wc_state')||'{}'),hist=JSON.parse(localStorage.getItem('wc_hist')||'[]');
@@ -14,7 +15,7 @@ function save(){localStorage.setItem('wc_state',JSON.stringify(state));localStor
 function day(d){cur=d;save();render()}
 function render(){t1.className=cur==1?'on':'';t2.className=cur==2?'on':'';
 let total=0,done=0;list.innerHTML=D[cur].map((e,i)=>{total+=e[2];let btns='';for(let s=0;s<e[2];s++){let k=cur+'-'+i+'-'+s,on=state[k];if(on)done++;btns+=`<button class="set ${on?'done':''}" onclick="toggle('${k}')">${s+1}</button>`}
-return `<div class="card"><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[0]+' 教學')}">教學影片↗</a><h3>${i+1}. ${e[0]}</h3><p>${e[1]}</p>${btns}<br><input placeholder="重量 例:60kg" value="${state[cur+'-'+i+'-w']||''}" onchange="state['${cur}-${i}-w']=this.value;save()"></div>`}).join('');
+return `<div class="card"><a class="vid" target="_blank" href="${VID[e[0]]||'https://www.youtube.com/results?search_query='+encodeURIComponent(e[0]+' 教學')}">教學影片↗</a><h3>${i+1}. ${e[0]}</h3><p>${e[1]}</p>${btns}<br><input placeholder="重量 例:60kg" value="${state[cur+'-'+i+'-w']||''}" onchange="state['${cur}-${i}-w']=this.value;save()"></div>`}).join('');
 prog.textContent=`進度 ${done}/${total} 組`;histEl()}
 function histEl(){document.getElementById('hist').innerHTML=hist.slice().reverse().map(h=>`<li>${h}</li>`).join('')||'<li>尚無紀錄</li>'}
 function toggle(k){state[k]=!state[k];save();render()}

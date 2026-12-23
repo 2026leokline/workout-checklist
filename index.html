@@ -1,28 +1,39 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>健身課表確認表</title>
-<style>body{font-family:system-ui,sans-serif;background:#eef2e8;margin:0;padding:16px;color:#222}h1{font-size:26px}.tabs button,.timer button{font-size:18px;padding:12px 18px;border-radius:12px;border:0;margin:4px;background:#fff}.tabs .on{background:#7db35a;color:#fff}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}.set{width:64px;height:64px;font-size:20px;border-radius:14px;border:2px solid #bbb;background:#f4f4f4;margin:4px}.set.done{background:#7db35a;color:#fff;border-color:#7db35a}input{font-size:18px;padding:12px;width:130px;border-radius:10px;border:1px dashed #999}.vid{display:inline-block;background:#d00;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;float:right}.big{width:100%;font-size:20px;padding:16px;border:0;border-radius:14px;background:#7db35a;color:#fff;margin:8px 0}.reset{background:#fff;color:#c60;border:2px solid #c60}.note{color:#555}</style></head>
-<body><h1>健身課表確認表</h1><p class="note">疼痛就停、每組留1–2下、兩天間隔至少2天、暖身5–10分。影片為 Gemini 比較評價後各動作選定的一支 YouTube 教學（2026-12-23）。</p>
-<div class="tabs"><button id="t1" onclick="day(1)">第1天</button><button id="t2" onclick="day(2)">第2天</button></div>
+<style>body{font-family:system-ui,sans-serif;background:#eef2e8;margin:0;padding:16px;color:#222}h1{font-size:26px}.tabs button,.timer button{font-size:18px;padding:12px 18px;border-radius:12px;border:0;margin:4px;background:#fff}.tabs .on{background:#7db35a;color:#fff}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}.set{width:64px;height:64px;font-size:20px;border-radius:14px;border:2px solid #bbb;background:#f4f4f4;margin:4px}.set.done{background:#7db35a;color:#fff;border-color:#7db35a}input{font-size:18px;padding:12px;width:130px;border-radius:10px;border:1px dashed #999}.vid{display:inline-block;background:#c13584;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;float:right}.big{width:100%;font-size:20px;padding:16px;border:0;border-radius:14px;background:#7db35a;color:#fff;margin:8px 0}.reset{background:#fff;color:#c60;border:2px solid #c60}.note{color:#555}.sec{margin:22px 4px 4px;font-size:20px}.sec small{color:#666;font-weight:normal}</style></head>
+<body><h1>健身課表確認表</h1><p class="note">Muse 菜單：1. 功能性（啟動）→ 2. 大肌肉（主項）→ 3. 部分肌肉 → 4. 核心收尾。疼痛就停、每組留1–2下、兩天間隔至少2天、暖身5–10分。</p>
+<div class="tabs"><button id="t1" onclick="day(1)">第一天・臀腿</button><button id="t2" onclick="day(2)">第二天・上肢＋核心</button></div>
 <p id="prog"></p><div id="list"></div>
+<div class="card"><h3>暖身與恢復（兩天可用）</h3><p>放在第 1 步前或收尾後。</p><p><a target="_blank" href="https://www.instagram.com/reel/DbD4gGjtVjX/">胸椎活動度伸展 @fonowilk</a><br><a target="_blank" href="https://www.instagram.com/reel/C5lFQCjSNgT/">糾正駝背、脊柱練習（八段錦）@baduanjin_yijinjing</a><br><a target="_blank" href="https://www.instagram.com/reel/CiQlEgHAD3L/">跑者分腿拉伸 @maysyoga</a><br><a target="_blank" href="https://www.instagram.com/reel/C0BrY_jPGo8/">深蹲下背緊、治療師舒緩教學 @revivaltpe</a></p></div>
+<div class="card"><h3>靈感參考（不列入訓練步驟）</h3><p><a target="_blank" href="https://www.instagram.com/reel/Ddpu9PWuPJc/">150kg 抓舉 @jorgecardenas.97</a><br><a target="_blank" href="https://www.instagram.com/reel/Da90IB_iJqq/">3 個習慣回到 20 歲身體狀態 @luke_living16</a><br><a target="_blank" href="https://www.instagram.com/reel/C62W6QTxRNM/">70 歲阿北肌力訓練 @tng_muscleactivation</a></p></div>
 <div class="timer"><b>休息計時：</b><button onclick="timer(60)">60秒</button><button onclick="timer(90)">90秒</button><button onclick="timer(120)">120秒</button> <span id="clock"></span></div>
 <button class="big" onclick="finish()">完成並存入歷史</button><button class="big reset" onclick="reset()">重置勾選</button>
 <h2>完成歷史</h2><ul id="hist"></ul>
 <script>
-const VID={"槓鈴深蹲":"https://www.youtube.com/watch?v=NsFhzcm74IQ","引體向上":"https://www.youtube.com/shorts/i1kMY0K2YIU","啞鈴單臂划船":"https://www.youtube.com/watch?v=ldlb73ffGag","啞鈴保加利亞分腿蹲":"https://www.youtube.com/watch?v=-TAXvBnVh_4","懸垂舉腿":"https://www.youtube.com/watch?v=G0hPt2eYXIM","死蟲":"https://www.youtube.com/shorts/L9hFDOdHF10","啞鈴地板臥推":"https://www.youtube.com/watch?v=EigS7N9P_Ok","站姿槓鈴肩推":"https://www.youtube.com/watch?v=KLZ5JD7MVPU","俯臥撐":"https://www.youtube.com/watch?v=jZg6AkBa6E8","羅馬尼亞硬舉":"https://www.youtube.com/shorts/AlAH4orsbZg","壺鈴擺盪":"https://www.youtube.com/watch?v=V3QL__tH0Sg","平板支撐":"https://www.youtube.com/watch?v=S1VXVCzFxIU","側平板":"https://www.youtube.com/watch?v=S1VXVCzFxIU"};
-const D={1:[["槓鈴深蹲","4組×6-8",4],["引體向上","4組×力竭前1-2下",4],["啞鈴單臂划船","3組×10/邊",3],["啞鈴保加利亞分腿蹲","3組×8/邊",3],["懸垂舉腿","3組×10-15",3],["死蟲","2組×10/邊",2]],
-2:[["啞鈴地板臥推","4組×6-8",4],["站姿槓鈴肩推","3組×6-8",3],["俯臥撐","3組×力竭前2下",3],["羅馬尼亞硬舉","3組×8-10",3],["壺鈴擺盪","3組×15",3],["平板支撐","3組×45-60秒",3],["側平板","2組×30秒/邊",2]]};
-let cur=+localStorage.getItem('wc_day')||1,state=JSON.parse(localStorage.getItem('wc_state')||'{}'),hist=JSON.parse(localStorage.getItem('wc_hist')||'[]');
-function save(){localStorage.setItem('wc_state',JSON.stringify(state));localStorage.setItem('wc_hist',JSON.stringify(hist));localStorage.setItem('wc_day',cur)}
+const D={1:[
+["1. 功能性（啟動）",[["壺鈴練臀 4 招","2組・輕重量啟動臀肌、不力竭，避免耗盡下背與臀肌影響 RDL @bupa_koko",2,"https://www.instagram.com/reel/DY3Jwr9j4sI/"]]],
+["2. 大肌肉（主項）",[["羅馬尼亞硬舉","3組×8-10 @youknow.whatm3",3,"https://www.instagram.com/reel/DLUyL-VTcZA/"],["保加利亞分腿蹲","3組×8/邊・高強度單邊複合動作，排在主項避免疲勞時代償 @fitnessflo.pro",3,"https://www.instagram.com/reel/CcseCNWpQ7I/"],["臀腿六動作訓練","3組・精簡保留最核心的 2～3 個 @adamlin_linadam",3,"https://www.instagram.com/p/CQ5yF5wgPC6/"]]],
+["3. 部分肌肉（補強）",[["居家臀部後鏈訓練","3組・或器械腿後勾／臀橋 @juhkatoo",3,"https://www.instagram.com/p/CNNmLhUhyiZ/"],["腿前側訓練","3組・腿屈伸或腿推機，補強股四頭肌平衡後鏈（補強項，無影片）",3,""]]],
+["4. 核心收尾",[["腹肌訓練","3組・RDL 後下背較疲勞，優先死蟲式、平板支撐等下背貼地動作 @fitamandhiman",3,"https://www.instagram.com/reel/CeqIOU7vpv-/"]]]
+],2:[
+["1. 功能性（啟動）",[["CrossFit 波比跳箱","2組・降強度低次數啟動、嚴格控量；或肩關節動態伸展＋輕量藥球／划船熱身 @rainbow6c",2,"https://www.instagram.com/reel/Dc3WWgspiGG/"]]],
+["2. 大肌肉（主項）",[["臥推","4組×6-8・護肩、正確軌跡 @deltabolic",4,"https://www.instagram.com/reel/Ce1vFf-Dmry/"],["寬握滑輪下拉","3組・垂直拉，注意常見錯誤 @iamwongzz",3,"https://www.instagram.com/reel/CfOpyuNAM_m/"],["史密斯機肩推","3組×6-8 @youknow.whatm3",3,"https://www.instagram.com/reel/DN1wkjr5OiR/"],["水平拉","3組・從背部六動作挑 1～2 個（坐姿划船、俯身划船）@maju.brothers",3,"https://www.instagram.com/reel/Cz0rGXouH56/"]]],
+["3. 部分肌肉（輔助）",[["肩後束／臉拉","3組・平衡臥推圓肩壓力、保護肩關節（補強項，無影片）",3,""],["居家啞鈴手臂訓練","3組・二頭、三頭 @youknow.whatm3",3,"https://www.instagram.com/reel/DLFG8w2Teu-/"]]],
+["4. 核心收尾",[["腹肌訓練","3組・若保留高強度波比跳箱，放在這一步前當燃脂收尾 @fitamandhiman",3,"https://www.instagram.com/reel/CeqIOU7vpv-/"]]]
+]};
+let cur=+localStorage.getItem('wc_day')||1,state=JSON.parse(localStorage.getItem('wc2_state')||'{}'),hist=JSON.parse(localStorage.getItem('wc_hist')||'[]');
+function save(){localStorage.setItem('wc2_state',JSON.stringify(state));localStorage.setItem('wc_hist',JSON.stringify(hist));localStorage.setItem('wc_day',cur)}
 function day(d){cur=d;save();render()}
+function flat(){let a=[];D[cur].forEach(s=>s[1].forEach(e=>a.push(e)));return a}
 function render(){t1.className=cur==1?'on':'';t2.className=cur==2?'on':'';
-let total=0,done=0;list.innerHTML=D[cur].map((e,i)=>{total+=e[2];let btns='';for(let s=0;s<e[2];s++){let k=cur+'-'+i+'-'+s,on=state[k];if(on)done++;btns+=`<button class="set ${on?'done':''}" onclick="toggle('${k}')">${s+1}</button>`}
-return `<div class="card"><a class="vid" target="_blank" href="${VID[e[0]]||'https://www.youtube.com/results?search_query='+encodeURIComponent(e[0]+' 教學')}">教學影片↗</a><h3>${i+1}. ${e[0]}</h3><p>${e[1]}</p>${btns}<br><input placeholder="重量 例:60kg" value="${state[cur+'-'+i+'-w']||''}" onchange="state['${cur}-${i}-w']=this.value;save()"></div>`}).join('');
-prog.textContent=`進度 ${done}/${total} 組`;histEl()}
-function histEl(){document.getElementById('hist').innerHTML=hist.slice().reverse().map(h=>`<li>${h}</li>`).join('')||'<li>尚無紀錄</li>'}
+let total=0,done=0,i=0;list.innerHTML=D[cur].map(sec=>'<h2 class="sec">'+sec[0]+'</h2>'+sec[1].map(e=>{total+=e[2];let btns='',idx=i++;for(let s=0;s<e[2];s++){let k=cur+'-'+idx+'-'+s,on=state[k];if(on)done++;btns+='<button class="set '+(on?'done':'')+'" onclick="toggle(\''+k+'\')">'+(s+1)+'</button>'}
+return '<div class="card">'+(e[3]?'<a class="vid" target="_blank" href="'+e[3]+'">看影片↗</a>':'')+'<h3>'+(idx+1)+'. '+e[0]+'</h3><p>'+e[1]+'</p>'+btns+'<br><input placeholder="重量 例:60kg" value="'+(state[cur+'-'+idx+'-w']||'')+'" onchange="state[\''+cur+'-'+idx+'-w\']=this.value;save()"></div>'}).join('')).join('');
+prog.textContent='進度 '+done+'/'+total+' 組';histEl()}
+function histEl(){document.getElementById('hist').innerHTML=hist.slice().reverse().map(h=>'<li>'+h+'</li>').join('')||'<li>尚無紀錄</li>'}
 function toggle(k){state[k]=!state[k];save();render()}
 function reset(){Object.keys(state).filter(k=>k.startsWith(cur+'-')&&!k.endsWith('-w')).forEach(k=>delete state[k]);save();render()}
-function finish(){let total=D[cur].reduce((a,e)=>a+e[2],0),done=Object.keys(state).filter(k=>k.startsWith(cur+'-')&&state[k]===true).length;
-let w=D[cur].map((e,i)=>state[cur+'-'+i+'-w']?e[0]+state[cur+'-'+i+'-w']:'').filter(Boolean).join('、');
-hist.push(`${new Date().toLocaleDateString('zh-TW')} 第${cur}天 ${done}/${total}組 ${w}`);reset();save();render();alert('已存入歷史，勾選已清空')}
+function finish(){let ex=flat(),total=ex.reduce((a,e)=>a+e[2],0),done=Object.keys(state).filter(k=>k.startsWith(cur+'-')&&state[k]===true).length;
+let w=ex.map((e,i)=>state[cur+'-'+i+'-w']?e[0]+state[cur+'-'+i+'-w']:'').filter(Boolean).join('、');
+hist.push(new Date().toLocaleDateString('zh-TW')+' 第'+cur+'天 '+done+'/'+total+'組 '+w);reset();save();render();alert('已存入歷史，勾選已清空')}
 let iv;function timer(s){clearInterval(iv);clock.textContent=s+'秒';iv=setInterval(()=>{s--;clock.textContent=s>0?s+'秒':'時間到！';if(s<=0){clearInterval(iv);navigator.vibrate&&navigator.vibrate(300)}},1000)}
 render();
 </script></body></html>
